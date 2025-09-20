@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Academic Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home" class="logo-link">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudyPlanner</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#tasks" class="nav-link">
+                        <i class="fas fa-tasks"></i> Tasks
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#timeline" class="nav-link">
+                        <i class="fas fa-timeline"></i> Timeline
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#progress" class="nav-link">
+                        <i class="fas fa-chart-line"></i> Progress
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section - Only visible on home page -->
+        <section class="hero hero-home-only" id="home-hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Master Your Academic Journey</h1>
+                    <p class="hero-subtitle">Transform your study habits with our intelligent task management system. Stay organized, track progress, and achieve your academic goals with confidence.</p>
+                    <div class="hero-buttons">
+                        <a href="#tasks" class="btn btn-primary btn-large">
+                            <i class="fas fa-plus"></i> Start Planning
+                        </a>
+                        <a href="#dashboard" class="btn btn-secondary btn-large">
+                            <i class="fas fa-chart-bar"></i> View Dashboard
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-cards">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-book"></i>
+                            <span>Study Materials</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-clock"></i>
+                            <span>Time Management</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-target"></i>
+                            <span>Goal Tracking</span>
+                        </div>
+                        <div class="floating-card card-4">
+                            <i class="fas fa-trophy"></i>
+                            <span>Achievements</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Tab -->
+            <div class="tab-content active" id="home">
+                <div class="features-section">
+                    <div class="section-header">
+                        <h2>Why Choose StudyPlanner?</h2>
+                        <p>Everything you need to succeed in your academic journey</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <h3>Smart Task Management</h3>
+                            <p>Create, organize, and track your academic tasks with intelligent prioritization and deadline management.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Progress Tracking</h3>
+                            <p>Monitor your academic progress with detailed analytics and visual progress indicators across all subjects.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h3>Smart Reminders</h3>
+                            <p>Never miss important deadlines with intelligent reminder system that keeps you on track.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Responsive Design</h3>
+                            <p>Access your study planner from any device with our fully responsive and mobile-optimized interface.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Privacy First</h3>
+                            <p>Your data stays secure with local storage. No cloud dependencies, complete privacy protection.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3>Boost Productivity</h3>
+                            <p>Increase your study efficiency with organized schedules, clear goals, and achievement tracking.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <div class="section-header">
+                        <h2>Your Academic Overview</h2>
+                        <p>Track your progress and stay motivated</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="home-total-tasks">0</h3>
+                                <p>Total Tasks</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="home-completed-tasks">0</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="home-pending-tasks">0</h3>
+                                <p>Pending</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="home-overdue-tasks">0</h3>
+                                <p>Overdue</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content" id="dashboard">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </h1>
+                        <p class="page-subtitle">Monitor your academic progress and stay on top of your goals</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <a href="#tasks" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Task
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stats-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-tasks">0</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completed-tasks">0</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pending-tasks">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="overdue-tasks">0</h3>
+                            <p>Overdue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="recent-tasks">
+                        <h2><i class="fas fa-history"></i> Recent Tasks</h2>
+                        <div id="recent-tasks-list" class="task-list">
+                            <!-- Recent tasks will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                        <div class="quick-actions-grid">
+                            <a href="#tasks" class="quick-action-btn">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Create Task</span>
+                            </a>
+                            <a href="#timeline" class="quick-action-btn">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>View Timeline</span>
+                            </a>
+                            <a href="#progress" class="quick-action-btn">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Check Progress</span>
+                            </a>
+                            <button class="quick-action-btn" onclick="exportTasks()">
+                                <i class="fas fa-download"></i>
+                                <span>Export Data</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks Tab -->
+            <div class="tab-content" id="tasks">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">
+                            <i class="fas fa-tasks"></i>
+                            Task Management
+                        </h1>
+                        <p class="page-subtitle">Organize, prioritize, and track your academic tasks efficiently</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-primary" id="add-task-btn">
+                            <i class="fas fa-plus"></i> Add New Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Task Creation Form -->
+                <div class="task-form-container" id="task-form-container" style="display: none;">
+                    <form class="task-form" id="task-form">
+                        <div class="form-group">
+                            <label for="task-title">Task Title</label>
+                            <input type="text" id="task-title" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-description">Description</label>
+                            <textarea id="task-description" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="task-due-date">Due Date</label>
+                                <input type="datetime-local" id="task-due-date" name="dueDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-priority">Priority</label>
+                                <select id="task-priority" name="priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-subject">Subject/Course</label>
+                            <input type="text" id="task-subject" name="subject" placeholder="e.g., Mathematics, Physics">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Task</button>
+                            <button type="button" class="btn btn-secondary" id="cancel-task">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Task Filters -->
+                <div class="task-filters">
+                    <div class="filter-group">
+                        <label for="filter-status">Status:</label>
+                        <select id="filter-status">
+                            <option value="all">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-priority">Priority:</label>
+                        <select id="filter-priority">
+                            <option value="all">All</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-subject">Subject:</label>
+                        <select id="filter-subject">
+                            <option value="all">All</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tasks List -->
+                <div class="tasks-list" id="tasks-list">
+                    <!-- Tasks will be populated here -->
+                </div>
+            </div>
+
+            <!-- Timeline Tab -->
+            <div class="tab-content" id="timeline">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">
+                            <i class="fas fa-timeline"></i>
+                            Study Timeline
+                        </h1>
+                        <p class="page-subtitle">Visualize your academic schedule and track upcoming deadlines</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <div class="timeline-controls">
+                            <button class="btn btn-secondary" id="timeline-week">Week View</button>
+                            <button class="btn btn-secondary active" id="timeline-month">Month View</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-stats">
+                    <div class="timeline-stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="timeline-stat-info">
+                            <h3 id="timeline-today-tasks">0</h3>
+                            <p>Tasks Today</p>
+                        </div>
+                    </div>
+                    <div class="timeline-stat-card">
+                        <i class="fas fa-calendar-week"></i>
+                        <div class="timeline-stat-info">
+                            <h3 id="timeline-week-tasks">0</h3>
+                            <p>This Week</p>
+                        </div>
+                    </div>
+                    <div class="timeline-stat-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="timeline-stat-info">
+                            <h3 id="timeline-month-tasks">0</h3>
+                            <p>This Month</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-container" id="timeline-container">
+                    <!-- Timeline will be populated here -->
+                </div>
+            </div>
+
+            <!-- Progress Tab -->
+            <div class="tab-content" id="progress">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">
+                            <i class="fas fa-chart-line"></i>
+                            Progress Tracking
+                        </h1>
+                        <p class="page-subtitle">Monitor your academic achievements and track your learning journey</p>
+                    </div>
+                    <div class="page-header-actions">
+                        <button class="btn btn-secondary" onclick="exportTasks()">
+                            <i class="fas fa-download"></i> Export Progress
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="progress-overview">
+                    <div class="progress-chart">
+                        <h3><i class="fas fa-percentage"></i> Overall Completion Rate</h3>
+                        <div class="progress-circle">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle class="progress-ring-circle" stroke="#e0e0e0" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                                <circle class="progress-ring-fill" stroke="#4CAF50" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+                            </svg>
+                            <div class="progress-text">
+                                <span id="completion-percentage">0%</span>
+                            </div>
+                        </div>
+                        <div class="progress-details">
+                            <div class="progress-detail-item">
+                                <span class="detail-label">Completed Tasks:</span>
+                                <span class="detail-value" id="progress-completed">0</span>
+                            </div>
+                            <div class="progress-detail-item">
+                                <span class="detail-label">Total Tasks:</span>
+                                <span class="detail-value" id="progress-total">0</span>
+                            </div>
+                            <div class="progress-detail-item">
+                                <span class="detail-label">Success Rate:</span>
+                                <span class="detail-value" id="success-rate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badges">
+                        <h3><i class="fas fa-trophy"></i> Achievement Badges</h3>
+                        <div class="badges-grid">
+                            <div class="badge" id="first-task-badge">
+                                <i class="fas fa-star"></i>
+                                <span>First Task</span>
+                            </div>
+                            <div class="badge" id="streak-badge">
+                                <i class="fas fa-fire"></i>
+                                <span>Streak Master</span>
+                            </div>
+                            <div class="badge" id="completion-badge">
+                                <i class="fas fa-check-double"></i>
+                                <span>Completionist</span>
+                            </div>
+                            <div class="badge" id="punctual-badge">
+                                <i class="fas fa-clock"></i>
+                                <span>Punctual</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-content">
+                    <div class="subject-progress">
+                        <h3><i class="fas fa-graduation-cap"></i> Subject-wise Progress</h3>
+                        <div id="subject-progress-list">
+                            <!-- Subject progress will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="study-insights">
+                        <h3><i class="fas fa-lightbulb"></i> Study Insights</h3>
+                        <div class="insights-grid">
+                            <div class="insight-card">
+                                <i class="fas fa-clock"></i>
+                                <h4>Most Productive Time</h4>
+                                <p id="most-productive-time">Morning (9-12 AM)</p>
+                            </div>
+                            <div class="insight-card">
+                                <i class="fas fa-calendar-day"></i>
+                                <h4>Best Day</h4>
+                                <p id="best-day">Monday</p>
+                            </div>
+                            <div class="insight-card">
+                                <i class="fas fa-tasks"></i>
+                                <h4>Average Completion</h4>
+                                <p id="avg-completion">2.5 tasks/day</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal for Editing -->
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-task-form">
+                    <input type="hidden" id="edit-task-id">
+                    <div class="form-group">
+                        <label for="edit-task-title">Task Title</label>
+                        <input type="text" id="edit-task-title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-description">Description</label>
+                        <textarea id="edit-task-description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-task-due-date">Due Date</label>
+                            <input type="datetime-local" id="edit-task-due-date" name="dueDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-task-priority">Priority</label>
+                            <select id="edit-task-priority" name="priority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-subject">Subject/Course</label>
+                        <input type="text" id="edit-task-subject" name="subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-status">Status</label>
+                        <select id="edit-task-status" name="status">
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="save-edit">Save Changes</button>
+                <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>StudyPlanner</span>
+                    </div>
+                    <p class="footer-description">
+                        Your intelligent academic companion for organized study management and goal achievement.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/studyplanner" class="social-link" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/studyplanner" class="social-link" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com/company/studyplanner" class="social-link" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://instagram.com/studyplanner" class="social-link" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#tasks">Tasks</a></li>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#progress">Progress</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Features</h3>
+                    <ul class="footer-links">
+                        <li><a href="#tasks">Task Management</a></li>
+                        <li><a href="#progress">Progress Tracking</a></li>
+                        <li><a href="#dashboard">Smart Reminders</a></li>
+                        <li><a href="#timeline">Timeline View</a></li>
+                        <li><a href="#progress">Analytics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@studyplanner.com">Help Center</a></li>
+                        <li><a href="https://docs.studyplanner.com" target="_blank" rel="noopener">Documentation</a></li>
+                        <li><a href="mailto:contact@studyplanner.com">Contact Us</a></li>
+                        <li><a href="https://studyplanner.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+                        <li><a href="https://studyplanner.com/terms" target="_blank" rel="noopener">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 StudyPlanner. All rights reserved.</p>
+                    <p class="footer-tagline">Empowering students to achieve academic excellence</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
