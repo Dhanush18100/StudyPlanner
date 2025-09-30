@@ -3,6 +3,12 @@ let tasks = [];
 let currentTab = 'home';
 let editingTaskId = null;
 
+
+//scroll to top when screen is loaded
+window.onload = function () {
+    window.scrollTo(0, 0);
+};
+
 // Initialize the application
 function initStudyPlanner() {
     tasks = loadTasks();
@@ -103,7 +109,7 @@ function setupEventListeners() {
 function handleHashChange() {
     const hash = window.location.hash.substring(1) || 'home';
     const tabName = ['home', 'dashboard', 'tasks', 'timeline', 'progress'].includes(hash) ? hash : 'home';
-    
+
     // Update active nav link
     document.querySelectorAll('.nav-link').forEach(link => {
         link.classList.remove('active');
@@ -209,7 +215,7 @@ function editTask(taskId) {
     if (!task) return;
 
     editingTaskId = taskId;
-    
+
     // Populate edit form
     document.getElementById('edit-task-id').value = task.id;
     document.getElementById('edit-task-title').value = task.title;
@@ -226,7 +232,7 @@ function editTask(taskId) {
 function saveEdit() {
     const formData = new FormData(document.getElementById('edit-task-form'));
     const taskId = formData.get('id');
-    
+
     const taskIndex = tasks.findIndex(t => t.id === taskId);
     if (taskIndex === -1) return;
 
@@ -237,7 +243,7 @@ function saveEdit() {
     task.priority = formData.get('priority');
     task.subject = formData.get('subject');
     task.status = formData.get('status');
-    
+
     if (task.status === 'completed' && !task.completedAt) {
         task.completedAt = new Date().toISOString();
     } else if (task.status === 'pending') {
@@ -279,7 +285,7 @@ function toggleTaskStatus(taskId) {
 
     task.status = task.status === 'completed' ? 'pending' : 'completed';
     task.completedAt = task.status === 'completed' ? new Date().toISOString() : null;
-    
+
     saveTasks();
     renderTasks();
     updateDashboard();
@@ -328,11 +334,11 @@ function getFilteredTasks() {
         // Sort by due date, then by priority
         const dateA = new Date(a.dueDate);
         const dateB = new Date(b.dueDate);
-        
+
         if (dateA.getTime() !== dateB.getTime()) {
             return dateA - dateB;
         }
-        
+
         const priorityOrder = { high: 3, medium: 2, low: 1 };
         return priorityOrder[b.priority] - priorityOrder[a.priority];
     });
@@ -430,9 +436,9 @@ function updateRecentTasks() {
 function updateTimeline() {
     const timelineContainer = document.getElementById('timeline-container');
     const timelineView = document.querySelector('.timeline-controls .btn.active').id.replace('timeline-', '');
-    
+
     const timelineData = getTimelineData(timelineView);
-    
+
     if (timelineData.length === 0) {
         timelineContainer.innerHTML = '<div class="text-center" style="padding: 2rem; color: #6c757d;">No tasks scheduled. Create some tasks to see your timeline!</div>';
         return;
@@ -483,16 +489,16 @@ function getTimelineData(view) {
 function createTimelineDayHTML(day) {
     const isOverdue = day.date < new Date();
     const isToday = day.date.toDateString() === new Date().toDateString();
-    
+
     return `
         <div class="timeline-item ${isOverdue ? 'overdue' : ''} ${isToday ? 'today' : ''}">
             <div class="timeline-date">
-                ${day.date.toLocaleDateString('en-US', { 
-                    weekday: 'long', 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                })}
+                ${day.date.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    })}
                 ${isToday ? ' (Today)' : ''}
             </div>
             <div class="timeline-tasks">
@@ -616,12 +622,12 @@ function updateCompletionRate() {
     const completionRate = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
 
     document.getElementById('completion-percentage').textContent = `${Math.round(completionRate)}%`;
-    
+
     const circle = document.querySelector('.progress-ring-fill');
     const radius = 90;
     const circumference = 2 * Math.PI * radius;
     const offset = circumference - (completionRate / 100) * circumference;
-    
+
     circle.style.strokeDasharray = circumference;
     circle.style.strokeDashoffset = offset;
 }
@@ -629,7 +635,7 @@ function updateCompletionRate() {
 function updateSubjectProgress() {
     const subjectProgressList = document.getElementById('subject-progress-list');
     const subjects = [...new Set(tasks.map(t => t.subject).filter(s => s))];
-    
+
     if (subjects.length === 0) {
         subjectProgressList.innerHTML = '<div class="text-center" style="padding: 1rem; color: #6c757d;">No subjects assigned to tasks yet.</div>';
         return;
@@ -656,7 +662,7 @@ function updateSubjectProgress() {
 function updateSubjectFilter() {
     const subjectFilter = document.getElementById('filter-subject');
     const subjects = [...new Set(tasks.map(t => t.subject).filter(s => s))];
-    
+
     subjectFilter.innerHTML = '<option value="all">All</option>' +
         subjects.map(subject => `<option value="${escapeHtml(subject)}">${escapeHtml(subject)}</option>`).join('');
 }
@@ -687,7 +693,7 @@ function checkOverdueTasks() {
 function checkUpcomingTasks() {
     const now = new Date();
     const oneHourFromNow = new Date(now.getTime() + 60 * 60 * 1000);
-    
+
     const upcomingTasks = tasks.filter(task => {
         const dueDate = new Date(task.dueDate);
         return dueDate > now && dueDate <= oneHourFromNow && task.status === 'pending';
@@ -716,7 +722,7 @@ function showNotification(message, type = 'info') {
         max-width: 300px;
         animation: slideInRight 0.3s ease-out;
     `;
-    
+
     notification.innerHTML = `
         <div style="display: flex; align-items: center; gap: 0.5rem;">
             <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : type === 'error' ? 'times-circle' : 'info-circle'}"></i>
@@ -749,12 +755,12 @@ function exportTasks() {
     const dataStr = JSON.stringify(tasks, null, 2);
     const dataBlob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(dataBlob);
-    
+
     const link = document.createElement('a');
     link.href = url;
     link.download = `study-planner-tasks-${new Date().toISOString().split('T')[0]}.json`;
     link.click();
-    
+
     URL.revokeObjectURL(url);
     showNotification('Tasks exported successfully!', 'success');
 }
@@ -842,7 +848,7 @@ window.addEventListener('hashchange', handleHashChange);
 document.addEventListener('DOMContentLoaded', () => {
     initStudyPlanner();
     setupMobileMenu();
-    
+
     // Set initial hash if none exists
     if (!window.location.hash) {
         window.location.hash = '#home';
